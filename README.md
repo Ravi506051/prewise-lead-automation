@@ -41,6 +41,11 @@ Instagram payloads use /webhooks/instagram and source instagram. Replaying an id
 - media/demo-walkthrough.mp4: narrated synthetic walkthrough (about four minutes).
 - media/demo-screen-recording.mp4: actual local-browser walkthrough with captions and synthetic scenarios.
 
+## Demo videos
+
+- [Watch or download the narrated walkthrough (MP4)](media/demo-walkthrough.mp4)
+- [Watch or download the screen recording (MP4)](media/demo-screen-recording.mp4)
+
 ## Evaluation and checks
 
     python evaluation/run_eval.py
