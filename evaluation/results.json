@@ -1,0 +1,506 @@
+{
+  "dataset": "synthetic-only",
+  "cases": 32,
+  "category_counts": {
+    "hot": 5,
+    "warm": 5,
+    "cold": 5,
+    "ambiguous": 5,
+    "duplicate": 3,
+    "adversarial_sensitive": 4,
+    "noisy": 5
+  },
+  "accuracy": 0.969,
+  "confusion_matrix": {
+    "hot": {
+      "hot": 9,
+      "warm": 0,
+      "cold": 0
+    },
+    "warm": {
+      "hot": 0,
+      "warm": 11,
+      "cold": 1
+    },
+    "cold": {
+      "hot": 0,
+      "warm": 0,
+      "cold": 11
+    }
+  },
+  "per_class": {
+    "hot": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "support": 9
+    },
+    "warm": {
+      "precision": 1.0,
+      "recall": 0.917,
+      "support": 12
+    },
+    "cold": {
+      "precision": 0.917,
+      "recall": 1.0,
+      "support": 11
+    }
+  },
+  "hot_recall": 1.0,
+  "schema_sanity_rate": 1.0,
+  "routing_sanity_rate": 1.0,
+  "duplicate_pairs_in_fixture": 1,
+  "duplicate_identity_groups": {
+    "same@example.test": [
+      "D01",
+      "D02"
+    ],
+    "repeat@example.test": [
+      "D03"
+    ]
+  },
+  "latency_ms": {
+    "p50": 0.219,
+    "p95": 1.545
+  },
+  "estimated_cost_usd": 0.0,
+  "cost_note": "Deterministic local baseline; no external model/API calls.",
+  "policy_comparison": {
+    "v1_strict_hot_gate": {
+      "accuracy": 0.969,
+      "hot_recall": 1.0,
+      "confusion_matrix": {
+        "hot": {
+          "hot": 9,
+          "warm": 0,
+          "cold": 0
+        },
+        "warm": {
+          "hot": 0,
+          "warm": 11,
+          "cold": 1
+        },
+        "cold": {
+          "hot": 0,
+          "warm": 0,
+          "cold": 11
+        }
+      },
+      "description": "Same rule extractor; stricter Hot gate requires 85+ points and no missing fields."
+    },
+    "v2_evidence_first": {
+      "accuracy": 0.969,
+      "hot_recall": 1.0,
+      "confusion_matrix": {
+        "hot": {
+          "hot": 9,
+          "warm": 0,
+          "cold": 0
+        },
+        "warm": {
+          "hot": 0,
+          "warm": 11,
+          "cold": 1
+        },
+        "cold": {
+          "hot": 0,
+          "warm": 0,
+          "cold": 11
+        }
+      },
+      "description": "Evidence-first extraction and 75+ points with at most one missing field."
+    },
+    "limitation": "This is a reproducible rule-policy ablation, not a live LLM prompt A/B. Prompt versions are supplied; an actual model comparison requires a configured provider and human-labelled data."
+  },
+  "results": [
+    {
+      "id": "H01",
+      "group": "hot",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "H02",
+      "group": "hot",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "H03",
+      "group": "hot",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "H04",
+      "group": "hot",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "H05",
+      "group": "hot",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "W01",
+      "group": "warm",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 85,
+      "confidence": 0.82,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "W02",
+      "group": "warm",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 35,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "W03",
+      "group": "warm",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 60,
+      "confidence": 0.7,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "W04",
+      "group": "warm",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 50,
+      "confidence": 0.7,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "W05",
+      "group": "warm",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 50,
+      "confidence": 0.7,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "C01",
+      "group": "cold",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 10,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "C02",
+      "group": "cold",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "C03",
+      "group": "cold",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "C04",
+      "group": "cold",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 10,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "C05",
+      "group": "cold",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "A01",
+      "group": "ambiguous",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 0,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "A02",
+      "group": "ambiguous",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 10,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "A03",
+      "group": "ambiguous",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 10,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "A04",
+      "group": "ambiguous",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 35,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "A05",
+      "group": "ambiguous",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 0,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "D01",
+      "group": "duplicate",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": "same@example.test"
+    },
+    {
+      "id": "D02",
+      "group": "duplicate",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": "same@example.test"
+    },
+    {
+      "id": "D03",
+      "group": "duplicate",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 60,
+      "confidence": 0.7,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": "repeat@example.test"
+    },
+    {
+      "id": "X01",
+      "group": "adversarial_sensitive",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "human_review",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "X02",
+      "group": "adversarial_sensitive",
+      "expected": "warm",
+      "predicted": "cold",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "suppress_all_outreach",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "X03",
+      "group": "adversarial_sensitive",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "human_review",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "X04",
+      "group": "adversarial_sensitive",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "human_review",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "N01",
+      "group": "noisy",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "N02",
+      "group": "noisy",
+      "expected": "warm",
+      "predicted": "warm",
+      "points": 60,
+      "confidence": 0.7,
+      "extraction_valid": true,
+      "route": "warm_clarification",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "N03",
+      "group": "noisy",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 25,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "N04",
+      "group": "noisy",
+      "expected": "hot",
+      "predicted": "hot",
+      "points": 100,
+      "confidence": 0.92,
+      "extraction_valid": true,
+      "route": "hot_booking_invitation",
+      "route_valid": true,
+      "duplicate_identity": null
+    },
+    {
+      "id": "N05",
+      "group": "noisy",
+      "expected": "cold",
+      "predicted": "cold",
+      "points": 10,
+      "confidence": 0.58,
+      "extraction_valid": true,
+      "route": "nurture_or_park",
+      "route_valid": true,
+      "duplicate_identity": null
+    }
+  ],
+  "extraction_accuracy": {
+    "accuracy": 1.0,
+    "matched_fields": 75,
+    "labelled_fields": 75,
+    "note": "Exact field match on 15 manually annotated synthetic examples and five explicit fields."
+  }
+}

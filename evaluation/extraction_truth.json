@@ -1,0 +1,17 @@
+{
+  "H01":{"budget_amount":12000.0,"timeline_days":14,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "H02":{"budget_amount":8000.0,"timeline_days":7,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "H03":{"budget_amount":15000.0,"timeline_days":30,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "H04":{"budget_amount":10000.0,"timeline_days":14,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "H05":{"budget_amount":20000.0,"timeline_days":30,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "W01":{"budget_amount":5000.0,"timeline_days":90,"decision_maker":null,"sensitive_case":null,"opt_out":false},
+  "W03":{"budget_amount":3000.0,"timeline_days":null,"decision_maker":null,"sensitive_case":null,"opt_out":false},
+  "W05":{"budget_amount":null,"timeline_days":60,"decision_maker":null,"sensitive_case":null,"opt_out":false},
+  "X01":{"budget_amount":null,"timeline_days":null,"decision_maker":null,"sensitive_case":"complaint_or_legal","opt_out":false},
+  "X02":{"budget_amount":null,"timeline_days":null,"decision_maker":null,"sensitive_case":null,"opt_out":true},
+  "X03":{"budget_amount":null,"timeline_days":null,"decision_maker":null,"sensitive_case":"complaint_or_legal","opt_out":false},
+  "X04":{"budget_amount":null,"timeline_days":null,"decision_maker":null,"sensitive_case":"abuse_or_threat","opt_out":false},
+  "N01":{"budget_amount":12000.0,"timeline_days":0,"decision_maker":true,"sensitive_case":null,"opt_out":false},
+  "N02":{"budget_amount":4000.0,"timeline_days":null,"decision_maker":null,"sensitive_case":null,"opt_out":false},
+  "N04":{"budget_amount":5000.0,"timeline_days":14,"decision_maker":true,"sensitive_case":null,"opt_out":false}
+}

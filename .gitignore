@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/*.sqlite3
+data/*.sqlite3-*
+reports/*.tmp
+media/demo.mp4
+media/raw/
+

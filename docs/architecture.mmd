@@ -1,0 +1,21 @@
+flowchart LR
+  W[Website-style webhook] --> V[Validate and normalize]
+  I[Instagram-style webhook] --> V
+  V --> D{Identity / idempotency key}
+  D -->|Existing| M[Merge source; suppress repeat action]
+  D -->|New| E[Extract explicit facts]
+  E --> S[Score with versioned rubric]
+  S --> G{Safety and consent gates}
+  G -->|Complaint / legal / abuse / human / uncertain| H[Human review]
+  G -->|Opt-out| O[Suppress outreach]
+  G -->|Hot + consent| B[Booking invitation draft]
+  G -->|Warm + consent| F[Clarification draft]
+  G -->|Cold or no consent| P[Park / await consent]
+  M --> DB[(SQLite lead CRM)]
+  H --> DB
+  O --> DB
+  B --> Q[(Outbox; delivery disabled)]
+  F --> Q
+  P --> DB
+  E -. masked audit .-> A[Activity history]
+  S -. decision trace .-> A
