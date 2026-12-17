@@ -1,77 +1,147 @@
 # Prewise Lead Automation
 
-**Demo videos:** [Watch/download the narrated walkthrough](https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-walkthrough.mp4) · [Watch/download the screen recording](https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-screen-recording.mp4)
+<p align="center">
+  <strong>Capture → Qualify → Store → Score → Act or hand over</strong><br />
+  A practical, human-supervised lead workflow built with FastAPI and SQLite.
+</p>
 
-An end-to-end demo for **Capture → Qualify → Store → Score → Act / Hand Over**. It accepts website-style and Instagram-style webhook payloads, validates fields with Pydantic, deduplicates identities and replays, applies a transparent scoring rubric, and routes drafts or human review with consent and opt-out guardrails.
+<p align="center">
+  <a href="https://prewise-lead-automation-brown.vercel.app/">Project landing page</a> ·
+  <a href="https://prewise-lead-automation-l4fy.onrender.com/">Live app demo</a> ·
+  <a href="https://prewise-lead-automation-l4fy.onrender.com/docs">API docs</a>
+</p>
 
-> Demo safety: synthetic data only. The outbox stores drafts; there is no email, SMS, Instagram, or CRM sender. No API key is required. Do not use real personal data in the demo.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-walkthrough.mp4">▶ Narrated walkthrough (MP4)</a> ·
+  <a href="https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-screen-recording.mp4">Screen recording (MP4)</a>
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white" />
+  <img alt="Database" src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" />
+</p>
+
+## What it does
+
+This project demonstrates an end-to-end lead intake and qualification workflow. It accepts website-style and Instagram-style payloads, validates and normalizes fields, prevents duplicate processing, scores leads with explicit rules, and routes uncertain or sensitive cases for human review.
+
+> **Demo safety:** All included records are synthetic. Outbound email, SMS, social messaging, and CRM delivery are disabled. The outbox contains drafts only; it does not send messages.
+
+## Workflow
+
+```mermaid
+flowchart LR
+    A[Website or Instagram payload] --> B[Normalize and validate]
+    B --> C{Duplicate or invalid?}
+    C -- Yes --> D[Flag or suppress]
+    C -- No --> E[Store lead]
+    E --> F[Score with evidence]
+    F --> G{Route?}
+    G -->|Hot| H[Prioritize]
+    G -->|Warm or cold| I[Queue draft]
+    G -->|Ambiguous or sensitive| J[Human review]
+    H --> K[Outbox / dashboard]
+    I --> K
+    J --> K
+```
+
+## Evaluation
+
+The offline evaluator runs **32 synthetic scenarios** against the deterministic baseline. Results are specific to this small fixture and should not be read as production performance.
+
+| Check | Result |
+|---|---:|
+| Lead classification accuracy | 96.9% |
+| Hot lead recall | 100% |
+| Extraction field exact match | 75 / 75 |
+| Schema and routing sanity | 100% |
+| External model calls | None |
+
+See the [evaluation report](evaluation/report.md) and [failure analysis](evaluation/failure-analysis.md) for category coverage, confusion matrix, and limitations.
 
 ## Run locally
 
-    python -m venv .venv
-    # Windows: .venv\Scripts\Activate.ps1
-    # macOS/Linux: source .venv/bin/activate
-    python -m pip install -r requirements.txt
-    uvicorn app.main:app --reload
+Requires Python 3.11 or newer.
 
-Open http://127.0.0.1:8000 for the dashboard and /docs for the API. SQLite is created under data/ automatically.
+### Windows PowerShell
 
-## Landing page
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-The responsive project landing page lives in `landing/`. It introduces the workflow, links to the running demo and source, and summarizes the synthetic evaluation. The static page is deployed separately on Vercel; its live-demo button opens the FastAPI app hosted on Render.
+### macOS or Linux
 
-## Quick API examples
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
 
-    curl -X POST http://127.0.0.1:8000/webhooks/website -H "Content-Type: application/json" -d "{\"source\":\"website\",\"name\":\"Asha\",\"email\":\"asha@example.test\",\"company\":\"Northstar\",\"consent_to_contact\":true,\"message\":\"We need an AI lead workflow for our company, budget $12000, within 2 weeks. I am the founder and can approve.\"}"
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) for the dashboard, `/docs` for the interactive API docs, and `/health` for a health check. SQLite creates its database under `data/` automatically. The app runs offline without an API key.
 
-    curl http://127.0.0.1:8000/leads
-    curl http://127.0.0.1:8000/outbox
-    curl -X POST http://127.0.0.1:8000/leads/{lead_id}/opt-out
+## API overview
 
-Instagram payloads use /webhooks/instagram and source instagram. Replaying an idempotency key, or sending the same normalized email through both sources, produces no second follow-up. Outbox responses mask recipients.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `POST` | `/webhooks/website` | Ingest a website-style lead |
+| `POST` | `/webhooks/instagram` | Ingest an Instagram-style payload |
+| `GET` | `/leads` | List recent leads |
+| `GET` | `/leads/{lead_id}` | View a lead |
+| `POST` | `/leads/{lead_id}/reply` | Record a reply / advance the lead |
+| `POST` | `/leads/{lead_id}/opt-out` | Suppress future draft follow-ups |
+| `GET` | `/outbox` | Review draft actions |
+| `GET` | `/errors` | Review intake errors |
+| `GET` | `/health` | Check service status |
 
-## Project map
+Example website payload:
 
-- app/: FastAPI endpoints, Pydantic schemas, SQLAlchemy models, scoring and routing.
-- prompts/: versioned extraction prompt pack. The runnable app uses a deterministic evidence-first baseline.
-- evaluation/scenarios.json: 32 synthetic cases across all requested cohorts.
-- evaluation/run_eval.py: reproducible metrics and confusion matrix generator.
-- evaluation/report.md: generated evaluation summary and limitations.
-- evaluation/failure-analysis.md: observed mismatch, fixes, and residual risks.
-- docs/architecture.mmd: workflow diagram.
-- docs/scoring-rubric.md, docs/mini-prd.md, docs/reflection.md, docs/demo-script.md: assignment documents.
-- media/demo-walkthrough.mp4: narrated synthetic walkthrough (about four minutes).
-- media/demo-screen-recording.mp4: actual local-browser walkthrough with captions and synthetic scenarios.
+```json
+{
+  "source": "website",
+  "name": "Asha",
+  "email": "asha@example.test",
+  "company": "Northstar",
+  "consent_to_contact": true,
+  "message": "We need an AI lead workflow. Budget $12000, within 2 weeks. I am the founder and can approve."
+}
+```
 
-## Demo videos
+For a local server, send it to `POST http://127.0.0.1:8000/webhooks/website`. Replaying an idempotency key or submitting the same normalized email from both channels does not create another follow-up. Outbox responses mask recipient details.
 
-- [Watch or download the narrated walkthrough (MP4)](media/demo-walkthrough.mp4)
-- [Watch or download the screen recording (MP4)](media/demo-screen-recording.mp4)
+## Repository map
 
-## Evaluation and checks
+```text
+app/             FastAPI routes, schemas, storage, scoring, and routing
+landing/         Responsive static landing page deployed on Vercel
+evaluation/      Synthetic scenarios, evaluator, results, and analysis
+prompts/         Versioned extraction prompt pack
+docs/            Architecture, product notes, rubric, and reflection
+media/           Demo videos
+tests/           Workflow checks
+```
 
-    python evaluation/run_eval.py
-    python -m pytest
+## Checks
 
-Evaluation is deterministic and local. It measures the rule baseline on the synthetic fixture, schema sanity, route guardrails, and local function latency. Cost is $0 because no external model runs. Two prompt versions are documented; v1 is explicitly unmeasured, so this is not presented as an A/B result.
+```bash
+python evaluation/run_eval.py
+python -m pytest
+```
 
-The included MP4 was rendered from synthetic walkthrough scenes with local Windows speech synthesis. To regenerate on Windows, run `python demo_video.py`; Pillow and imageio-ffmpeg are included in requirements.
+The evaluation is deterministic and local. Prompt versions are documented; no live LLM prompt comparison is claimed.
 
-To regenerate the browser recording, install `requirements-demo.txt`, run `python -m playwright install chromium`, then run `python record_demo.py`.
+## Safety and current limitations
 
-## Safety and reliability
-
-- Explicit status transition table, identity dedupe, idempotency key, and repeat-action suppression.
-- Missing data earns no points. Hot requires a high score and near-complete qualification.
-- A contact draft is queued only with explicit consent; nothing is transmitted.
-- Complaints/legal issues, abuse/threat language, and human requests go to handover. Opt-out suppresses queued drafts.
-- Activity records contain masked contact details and decision metadata, not raw prompts or credentials.
-- The deterministic baseline avoids silently inventing facts. A production LLM adapter should add bounded retry/repair, schema validation, timeouts, provider cost accounting, and a redacted error queue.
-
-## Production gaps
-
-This assessment demo has no authentication, webhook signatures, rate limiting, live channel adapter, retention controls, or multi-tenant isolation. SQLite is for local use. Before production, add those controls, privacy review, human-labelled multilingual evaluation, durable queueing, and CRM-side idempotency.
+- Missing information earns no score; the scoring rubric is explicit.
+- Ambiguous, sensitive, complaint, and opt-out cases are routed conservatively for human review.
+- Contact drafts require explicit consent, and no channel adapter sends them.
+- The demo does not include authentication, webhook signatures, rate limiting, retention controls, or multi-tenant isolation.
+- SQLite is suitable for this local assessment demo. Add production-grade storage, privacy controls, durable queues, and CRM-side idempotency before handling real leads.
 
 ## AI assistance disclosure
 
-AI coding assistance was used to draft and refine code and documentation. The implementation and synthetic evaluation were reviewed and run locally. Libraries: FastAPI, Pydantic, SQLAlchemy, Uvicorn, Python standard library.
+AI coding assistance was used to draft and refine parts of the implementation and documentation. Libraries used include FastAPI, Pydantic, SQLAlchemy, Uvicorn, and the Python standard library.
