@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="A practical lead automation workflow that captures, qualifies, scores, and routes inbound leads with human oversight." />
+    <title>Leadflow — Lead automation with a human in the loop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Leadflow home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>leadflow<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#evaluation">Evaluation</a>
+        <a href="#demo">Demo</a>
+      </nav>
+      <a class="nav-cta" href="https://prewise-lead-automation-l4fy.onrender.com/" target="_blank" rel="noreferrer">Open live demo <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> LEAD AUTOMATION, WITH OVERSIGHT</div>
+          <h1>Good leads deserve<br /><span>a thoughtful next step.</span></h1>
+          <p class="hero-text">Capture inbound enquiries, qualify them against clear rules, and route each one to the right next action—with a person in control when it matters.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="https://prewise-lead-automation-l4fy.onrender.com/" target="_blank" rel="noreferrer">Explore the live demo <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#workflow">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="note-check">✓</span> Built for reliable handoffs, not black-box decisions</div>
+        </div>
+
+        <div class="product-card" aria-label="Illustration of the lead qualification dashboard">
+          <div class="product-top"><div><span class="tiny-label">INBOUND PIPELINE</span><h2>Today’s leads</h2></div><span class="live-pill"><i></i> Live workflow</span></div>
+          <div class="stat-row">
+            <div class="stat"><strong>24</strong><span>New leads</span></div>
+            <div class="stat"><strong>08</strong><span>Need review</span></div>
+            <div class="stat"><strong>03</strong><span>Hot leads</span></div>
+          </div>
+          <div class="lead-list">
+            <div class="lead-item"><div class="avatar avatar-green">AM</div><div class="lead-details"><strong>Acme Studio</strong><span>Website enquiry · 2 min ago</span></div><span class="score score-hot">HOT <b>92</b></span></div>
+            <div class="lead-item"><div class="avatar avatar-peach">JR</div><div class="lead-details"><strong>Jordan Reed</strong><span>Social payload · 11 min ago</span></div><span class="score score-warm">WARM <b>67</b></span></div>
+            <div class="lead-item"><div class="avatar avatar-blue">NK</div><div class="lead-details"><strong>Northstar Kitchen</strong><span>Needs a human check</span></div><span class="score score-review">REVIEW <b>—</b></span></div>
+          </div>
+          <div class="card-foot"><span><span class="foot-dot"></span> Duplicate-safe capture</span><span>Updated just now</span></div>
+          <div class="floating-chip"><span class="chip-icon">↗</span><span><b>Human handoff ready</b><small>Ambiguous records stay reviewable</small></span></div>
+        </div>
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+      </section>
+
+      <section class="trust-strip wrap" aria-label="Workflow capabilities">
+        <span>DESIGNED AROUND</span><b>Validated data</b><i></i><b>Idempotent capture</b><i></i><b>Human review</b><i></i><b>Clear audit trail</b>
+      </section>
+
+      <section class="workflow-section section-pad" id="workflow">
+        <div class="wrap">
+          <div class="section-heading"><div><div class="eyebrow eyebrow-muted">FROM FIRST TOUCH TO NEXT ACTION</div><h2>A clear path for every lead.</h2></div><p>One small workflow connects intake, qualification, storage, scoring, and follow-up while keeping uncertain cases visible.</p></div>
+          <div class="steps">
+            <article class="step-card"><div class="step-number">01 <span>CAPTURE</span></div><div class="step-icon icon-lime">↓</div><h3>Bring enquiries in</h3><p>Accept website-style forms and Instagram-style webhook payloads through a consistent intake layer.</p><span class="step-line"></span></article>
+            <article class="step-card"><div class="step-number">02 <span>QUALIFY</span></div><div class="step-icon icon-lilac">⌕</div><h3>Validate before saving</h3><p>Normalize fields, check required values, and flag incomplete or ambiguous records for review.</p><span class="step-line"></span></article>
+            <article class="step-card"><div class="step-number">03 <span>STORE + SCORE</span></div><div class="step-icon icon-peach">◎</div><h3>Keep a clean record</h3><p>Deduplicate repeat submissions, preserve an audit trail, and score leads with explainable rules.</p><span class="step-line"></span></article>
+            <article class="step-card"><div class="step-number">04 <span>ACT</span></div><div class="step-icon icon-blue">↗</div><h3>Route the next step</h3><p>Prioritize hot leads, nurture warm ones, and send edge cases to a human instead of guessing.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="evaluation-section section-pad" id="evaluation">
+        <div class="wrap eval-grid">
+          <div class="eval-copy"><div class="eyebrow eyebrow-muted">MEASURED, NOT JUST DEMONSTRATED</div><h2>Small, repeatable checks.<br /><span>Clear evidence.</span></h2><p>The evaluation harness runs synthetic examples through the same workflow and reports both the result and where it can fail. It makes no claim of production performance.</p><a class="text-link" href="https://github.com/Ravi506051/prewise-lead-automation/blob/main/evaluation/report.md" target="_blank" rel="noreferrer">Read the evaluation report <span aria-hidden="true">↗</span></a></div>
+          <div class="eval-panel">
+            <div class="eval-panel-top"><span>OFFLINE EVALUATION</span><span class="eval-tag">32 synthetic leads</span></div>
+            <div class="metric-row"><div><span>Lead classification accuracy</span><small>Across the evaluation set</small></div><strong>96.9%</strong><div class="metric-track"><i style="width:96.9%"></i></div></div>
+            <div class="metric-row"><div><span>Hot lead recall</span><small>Priority leads identified</small></div><strong>100%</strong><div class="metric-track"><i style="width:100%"></i></div></div>
+            <div class="metric-row"><div><span>Extraction field checks</span><small>Exact matches in fixture set</small></div><strong>75 / 75</strong><div class="metric-track"><i style="width:100%"></i></div></div>
+            <div class="eval-foot"><span>✓ Reproducible local run</span><span>↗ Failure analysis included</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section section-pad" id="demo">
+        <div class="wrap demo-box"><div><div class="eyebrow">TAKE A CLOSER LOOK</div><h2>See the workflow in action.</h2><p>Open the running app, explore the dashboard, or watch the short walkthrough before diving into the code.</p></div><div class="demo-actions"><a class="button button-light" href="https://prewise-lead-automation-l4fy.onrender.com/" target="_blank" rel="noreferrer">Launch app <span aria-hidden="true">↗</span></a><a class="button button-outline" href="https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-walkthrough.mp4" target="_blank" rel="noreferrer">Watch walkthrough <span aria-hidden="true">▶</span></a><a class="demo-repo" href="https://github.com/Ravi506051/prewise-lead-automation" target="_blank" rel="noreferrer">View source on GitHub ↗</a></div><div class="demo-decoration" aria-hidden="true">L</div></div>
+      </section>
+    </main>
+
+    <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>leadflow<span class="brand-dot">.</span></span></a><span>Lead automation with a human in the loop.</span><a href="https://github.com/Ravi506051/prewise-lead-automation" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+  </body>
+</html>

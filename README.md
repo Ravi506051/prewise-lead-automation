@@ -14,6 +14,10 @@ An end-to-end demo for **Capture → Qualify → Store → Score → Act / Hand 
 
 Open http://127.0.0.1:8000 for the dashboard and /docs for the API. SQLite is created under data/ automatically.
 
+## Landing page
+
+The responsive project landing page lives in `landing/`. It introduces the workflow, links to the running demo and source, and summarizes the synthetic evaluation. The static page is deployed separately on Vercel; its live-demo button opens the FastAPI app hosted on Render.
+
 ## Quick API examples
 
     curl -X POST http://127.0.0.1:8000/webhooks/website -H "Content-Type: application/json" -d "{\"source\":\"website\",\"name\":\"Asha\",\"email\":\"asha@example.test\",\"company\":\"Northstar\",\"consent_to_contact\":true,\"message\":\"We need an AI lead workflow for our company, budget $12000, within 2 weeks. I am the founder and can approve.\"}"
