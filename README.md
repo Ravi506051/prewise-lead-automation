@@ -1,5 +1,7 @@
 # Prewise Lead Automation
 
+**Demo videos:** [Watch/download the narrated walkthrough](https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-walkthrough.mp4) · [Watch/download the screen recording](https://raw.githubusercontent.com/Ravi506051/prewise-lead-automation/main/media/demo-screen-recording.mp4)
+
 An end-to-end demo for **Capture → Qualify → Store → Score → Act / Hand Over**. It accepts website-style and Instagram-style webhook payloads, validates fields with Pydantic, deduplicates identities and replays, applies a transparent scoring rubric, and routes drafts or human review with consent and opt-out guardrails.
 
 > Demo safety: synthetic data only. The outbox stores drafts; there is no email, SMS, Instagram, or CRM sender. No API key is required. Do not use real personal data in the demo.
